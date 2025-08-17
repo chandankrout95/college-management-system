@@ -32,5 +32,5 @@ mern-project/
 │
 ├── .env                      # Environment variables
 ├── .gitignore
-├── package.json              # Main project package.json (or split per client/server)
+├── package.json              # Main project package.json (or split per client/server) .
 └── README.md
