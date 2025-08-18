@@ -4,7 +4,7 @@ import SideBar from '../components/mainLayout/SideBar';
 export default function MainLayout() {
   return (
     <div className="flex h-screen bg-white-50 overflow-hidden">
-      <div className="flex-shrink-0 w-64 h-full border-r bg-white">
+      <div className="flex-shrink-0 w-64 h-full  bg-[#1A1C22]">
         <SideBar />
       </div>
 

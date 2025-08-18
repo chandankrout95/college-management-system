@@ -1,299 +1,412 @@
-import React,{useState, useEffect} from 'react';
+import React, { useState } from "react";
 import {
   Box,
   Typography,
   Divider,
   Paper,
-  LinearProgress,
   Avatar,
   IconButton,
   Badge,
-} from '@mui/material';
-import { GaugeContainer, GaugeReferenceArc, GaugeValueArc, useGaugeState } from '@mui/x-charts/Gauge';
-import { Gauge } from '@mui/x-charts/Gauge';
-import { PieChart } from '@mui/x-charts/PieChart';
-import NotificationsActiveIcon from '@mui/icons-material/NotificationsActive';
-import EmailIcon from '@mui/icons-material/Email';
-import PhoneIcon from '@mui/icons-material/Phone';
-import HomeIcon from '@mui/icons-material/Home';
-import SchoolIcon from '@mui/icons-material/School';
-import CalendarMonthIcon from '@mui/icons-material/CalendarMonth';
-import BloodtypeIcon from '@mui/icons-material/Bloodtype';
-import FavoriteIcon from '@mui/icons-material/Favorite';
-import AccountCircleIcon from '@mui/icons-material/AccountCircle';
-import { getDashboardData } from '../../apis/dashboardApi';
+  Card,
+  CardContent,
+  Accordion,
+  AccordionSummary,
+  AccordionDetails,
+} from "@mui/material";
+import { Gauge } from "@mui/x-charts/Gauge";
+import NotificationsActiveIcon from "@mui/icons-material/NotificationsActive";
+import EmailIcon from "@mui/icons-material/Email";
+import PhoneIcon from "@mui/icons-material/Phone";
+import HomeIcon from "@mui/icons-material/Home";
+import SchoolIcon from "@mui/icons-material/School";
+import CalendarMonthIcon from "@mui/icons-material/CalendarMonth";
+import AccountCircleIcon from "@mui/icons-material/AccountCircle";
+import EventIcon from "@mui/icons-material/Event";
+import CampaignIcon from "@mui/icons-material/Campaign";
+import GradeIcon from "@mui/icons-material/Grade";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import WarningIcon from "@mui/icons-material/Warning";
+import { Facebook, Twitter, Instagram, LinkedIn } from "@mui/icons-material";
+import EventSocial from "../../components/dashboard/EventSocial";
 
-
-function GaugePointer() {
-  const { valueAngle, outerRadius, cx, cy } = useGaugeState();
-
-  if (valueAngle === null) {
-    return null;
-  }
-
-  const target = {
-    x: cx + outerRadius * Math.sin(valueAngle),
-    y: cy - outerRadius * Math.cos(valueAngle),
-  };
-  return (
-    <g>
-      <circle cx={cx} cy={cy} r={5} fill="red" />
-      <path
-        d={`M ${cx} ${cy} L ${target.x} ${target.y}`}
-        stroke="red"
-        strokeWidth={3}
-      />
-    </g>
-  );
-}
-
-
-const StudentDashboard = () => {
-  const [data, setData] = useState(null);
-  useEffect(() => {
-    (async () => {
-      try {
-        const res = await getDashboardData();
-        if (res.success) {
-          setData(res.data);
-        }
-      } catch (err) {
-        console.error(err.message);
-      }
-    })();
-  }, []);
-    if(!data) return <h1>Loading...</h1>
-const personalDetails = {
-    fatherName: "Mr. Rajesh Rout",
-    motherName: "Mrs. Sushma Rout",
-    address: {
-      street: "123 GEC Lane",
-      city: "Bhubaneswar",
-      state: "Odisha",
-      postalCode: "751003",
-      country: "India",
+const FacultyDashBoard = () => {
+  // Dummy data
+  const data = {
+    faculty: {
+      notifications: Array(5).fill("Notification"),
+      courses: 5,
+      studentsMentored: 40,
+      rating: 4.7,
+      pendingTasks: 3,
+      upcomingEvents: [
+        { title: "Submit Grades – DBMS", date: "2025-08-20", time: "10:00 AM" },
+        { title: "Prepare Lecture – AI", date: "2025-08-25", time: "2:00 PM" },
+        { title: "Department Meeting", date: "2025-08-28", time: "11:00 AM" },
+      ],
     },
-    hobbies: ["Reading", "Coding", "Cricket"],
-    bloodGroup: "B+",
-    dob: "2003-05-15",
-    academicHistory: [
-      {
-        level: "10th",
-        institution: "XYZ High School",
-        boardOrUniversity: "BSE Odisha",
-        yearOfPassing: 2018,
-        marksObtained: 85,
-        subjects: ["Math", "Science", "English"],
-      },
-      {
-        level: "12th",
-        institution: "ABC Jr College",
-        boardOrUniversity: "CHSE Odisha",
-        yearOfPassing: 2020,
-        marksObtained: 87,
-        subjects: ["Physics", "Chemistry", "Math"],
-      },
-    ],
+    facultyDetails: {
+      name: "Dr. Chandan Kumar Rout",
+      fatherName: "Mr. Rajesh Rout",
+      motherName: "Mrs. Sushma Rout",
+      address: "123 GEC Lane, Bhubaneswar, Odisha, India",
+      email: "chandan.faculty@gmail.com",
+      phone: "+91 9876543210",
+      department: "CSE",
+      dob: "1980-01-01",
+    },
   };
-  function notificationsLabel(count) {
-  if (count === 0) {
-    return 'no notifications';
-  }
-  if (count > 99) {
-    return 'more than 99 notifications';
-  }
-  return `${count} notifications`;
-}
+
+  const personalDetails = data.facultyDetails;
 
   return (
     <Box sx={{ px: 4, pb: 4 }}>
       {/* Header */}
-      <div className='py-3 w-full flex items-center justify-between'>
-        <h3 className='text-[20px] font-semibold'>As a Faculty {data?.faculty?.data}</h3>
-        <div className='flex items-center gap-x-7 '>
-            <IconButton aria-label={notificationsLabel(100)}>
-                <Badge badgeContent={100} color="secondary">
-                    <NotificationsActiveIcon />
-                </Badge>
-            </IconButton>
-            <Avatar src='chandan.jpg' alt='Profile photo'/>
+      <div className="py-3 w-full flex items-center justify-between">
+        <h3 className="text-[20px] font-semibold">Faculty Dashboard</h3>
+        <div className="flex items-center gap-x-7">
+          <IconButton aria-label="notifications">
+            <Badge
+              badgeContent={data.faculty.notifications.length}
+              color="secondary"
+            >
+              <NotificationsActiveIcon />
+            </Badge>
+          </IconButton>
+          <Avatar src="chandan.jpg" alt="Profile photo" />
         </div>
       </div>
 
-      <div className='my-2 text-sm text-gray-600'>
+      <div className="my-2 text-sm text-gray-600">
         <p>Dashboard / Profile</p>
       </div>
 
       {/* Profile Section */}
-      <Paper elevation={2} className="p-6 flex flex-col md:flex-row justify-between items-center gap-4">
+      <Paper
+        elevation={2}
+        className="p-6 flex flex-col md:flex-row justify-between items-center gap-4"
+      >
         <div className="flex flex-col w-full md:w-[65%] gap-4">
-          <div className=' flex gap-x-3 items-center'>
-            <Avatar sx={{ width: 100, height: 100 }} src='chandan.jpg' alt='Profile Picture' />
+          <div className="flex gap-x-3 items-center">
+            <Avatar
+              sx={{ width: 100, height: 100 }}
+              src="chandan.jpg"
+              alt="Profile Picture"
+            />
             <div>
-                <div className='flex items-center gap-x-2'>
-                    <Typography variant="h5" fontWeight={600}>
-                        Chandan Kumar Rout
-                    </Typography>
-                    <Typography sx={{ backgroundColor:'green' , color: 'white' , borderRadius: 2, fontSize:12, px:2, py:.3}} fontWeight={600}>
-                        Active
-                    </Typography>
-                </div>
-                
-                <Typography variant="body2" className="text-gray-500">Reg. No: 21012345678</Typography>
+              <div className="flex items-center gap-x-2">
+                <Typography variant="h5" fontWeight={600}>
+                  {personalDetails.name}
+                </Typography>
+                <Typography
+                  sx={{
+                    backgroundColor: "green",
+                    color: "white",
+                    borderRadius: 2,
+                    fontSize: 12,
+                    px: 2,
+                    py: 0.3,
+                  }}
+                  fontWeight={600}
+                >
+                  Active
+                </Typography>
+              </div>
+              <Typography variant="body2" className="text-gray-500">
+                Faculty ID: 12345
+              </Typography>
             </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
             <div className="space-y-1">
-                <p className="flex items-center gap-1"><SchoolIcon fontSize="small" /> B.Tech (CSE)</p>
-                <p className="flex items-center gap-1"><CalendarMonthIcon fontSize="small" /> 3rd Year</p>
-                <p className="flex items-center gap-1"><AccountCircleIcon fontSize="small" /> Section A</p>
+              <p className="flex items-center gap-1">
+                <SchoolIcon fontSize="small" /> {personalDetails.department}{" "}
+                Department
+              </p>
+              <p className="flex items-center gap-1">
+                <CalendarMonthIcon fontSize="small" /> DOB:{" "}
+                {new Date(personalDetails.dob).toLocaleDateString()}
+              </p>
             </div>
             <div className="space-y-1">
-                <p className="flex items-center gap-1"><EmailIcon fontSize="small" /> chandan@gmail.com</p>
-                <p className="flex items-center gap-1"><PhoneIcon fontSize="small" /> +91 9876543210</p>
-                <p className="flex items-center gap-1"><HomeIcon fontSize="small" /> Bhubaneswar, Odisha</p>
-            </div>
-          </div>
-
-
-          <div className='flex gap-6 flex-wrap'>
-            {/* Attendance Gauge */}
-            <div className="flex flex-col items-center">
-              <Gauge
-                value={75}
-                startAngle={0}
-                endAngle={360}
-                innerRadius="80%"
-                outerRadius="100%"
-                width={100}
-                height={100}
-              />
-              <Typography variant="caption" className='mt-1'>Attendance</Typography>
-            </div>
-
-            {/* Dues Gauge */}
-            <div className="flex flex-col items-center">
-              <Gauge
-                value={40}
-                startAngle={0}
-                endAngle={360}
-                innerRadius="80%"
-                outerRadius="100%"
-                width={100}
-                height={100}
-              />
-              <Typography variant="caption" className='mt-1'>Dues</Typography>
+              <p className="flex items-center gap-1">
+                <EmailIcon fontSize="small" /> {personalDetails.email}
+              </p>
+              <p className="flex items-center gap-1">
+                <PhoneIcon fontSize="small" /> {personalDetails.phone}
+              </p>
+              <p className="flex items-center gap-1">
+                <HomeIcon fontSize="small" /> {personalDetails.address}
+              </p>
             </div>
           </div>
         </div>
 
-        {/* Performance Gauge */}
-            <div className="flex-1  flex justify-center items-center flex-col">
-                <GaugeContainer
-                    // width={120}
-                    // height={120}
-                    startAngle={-90}
-                    endAngle={90}
-                    value={88}
-                    innerRadius="60%"
-                    outerRadius="100%"
-                >
-                    <GaugeReferenceArc />
-                    <GaugeValueArc />
-                    <GaugePointer />
-                </GaugeContainer>
-                <Typography variant="caption" className='mt-1'>Performance</Typography>
-            </div>
+        {/* Faculty Metrics */}
+        {/* Faculty Metrics */}
+        {/* Faculty Metrics */}
+        <div className="flex flex-wrap gap-6 mt-4">
+  {/* Today's Classes */}
+  <Card
+    sx={{
+      flex: 1,
+      p: 6,
+      cursor: "pointer",
+      borderRadius: 2,
+      boxShadow: 2,
+      transform: "scale(1)",
+      transition: "transform 0.3s ease, box-shadow 0.3s ease",
+      "&:hover": {
+        transform: "scale(1.01)",
+        boxShadow: 3,
+      },
+      background: "rgba(59,130,246,0.05)", // blue
+      backdropFilter: "blur(8px)",
+    }}
+  >
+    <div className="flex items-center gap-4">
+      <CalendarMonthIcon fontSize="large" sx={{ color: "#3b82f6" }} />
+      <div>
+        <Typography variant="h6" fontWeight={600} color="#1e3a8a">
+          Today's Classes
+        </Typography>
+        <Typography variant="h3" fontWeight={700} color="#1e3a8a">
+          {data.faculty.todaysClasses || 3}
+        </Typography>
+      </div>
+    </div>
+  </Card>
+
+  {/* Pending Approvals */}
+  <Card
+    sx={{
+      flex: 1,
+      p: 6,
+      cursor: "pointer",
+      borderRadius: 2,
+      boxShadow: 2,
+      transform: "scale(1)",
+      transition: "transform 0.3s ease, box-shadow 0.3s ease",
+      "&:hover": {
+        transform: "scale(1.01)",
+        boxShadow: 3,
+      },
+      background: "rgba(245,158,11,0.05)", // orange
+      backdropFilter: "blur(8px)",
+    }}
+  >
+    <div className="flex items-center gap-4">
+      <WarningIcon fontSize="large" sx={{ color: "#f59e0b" }} />
+      <div>
+        <Typography variant="h6" fontWeight={600} color="#b45309">
+          Pending Approvals
+        </Typography>
+        <Typography variant="h3" fontWeight={700} color="#b45309">
+          {data.faculty.pendingApprovals || 2}
+        </Typography>
+      </div>
+    </div>
+  </Card>
+</div>
+
       </Paper>
 
-      {/* Academic Progress */}
+      {/* Quick Stats */}
+     <div className="mt-6 grid grid-cols-1 md:grid-cols-4 gap-3">
+  {/* Feedback Rating */}
+  <Card
+    sx={{
+      p: 3,
+      cursor: "pointer",
+      borderRadius: 2,
+      boxShadow: 2,
+      background: "rgba(59,130,246,0.15)",
+      backdropFilter: "blur(6px)",
+      transition: "transform 0.3s ease, box-shadow 0.3s ease",
+      "&:hover": {
+        transform: "scale(1.02)",
+        boxShadow: 5,
+      },
+    }}
+  >
+    <div className="flex items-center gap-3">
+      <div className="p-2 rounded-full bg-blue-200">
+        <GradeIcon fontSize="medium" sx={{ color: "#3b82f6" }} />
+      </div>
+      <div>
+        <Typography variant="subtitle2" fontWeight={700} color="#1e3a8a">
+          Feedback Rating
+        </Typography>
+        <Typography variant="h5" fontWeight={700} color="#1e3a8a">
+          {data.faculty.rating} / 5
+        </Typography>
+      </div>
+    </div>
+  </Card>
+
+  {/* Total Courses */}
+  <Card
+    sx={{
+      p: 3,
+      cursor: "pointer",
+      borderRadius: 2,
+      boxShadow: 2,
+      background: "rgba(16,185,129,0.15)",
+      backdropFilter: "blur(6px)",
+      transition: "transform 0.3s ease, box-shadow 0.3s ease",
+      "&:hover": {
+        transform: "scale(1.02)",
+        boxShadow: 5,
+      },
+    }}
+  >
+    <div className="flex items-center gap-3">
+      <div className="p-2 rounded-full bg-green-200">
+        <SchoolIcon fontSize="medium" sx={{ color: "#10b981" }} />
+      </div>
+      <div>
+        <Typography variant="subtitle2" fontWeight={700} color="#065f46">
+          Total Courses
+        </Typography>
+        <Typography variant="h5" fontWeight={700} color="#065f46">
+          {data.faculty.courses}
+        </Typography>
+      </div>
+    </div>
+  </Card>
+
+  {/* Assigned Students */}
+  <Card
+    sx={{
+      p: 3,
+      cursor: "pointer",
+      borderRadius: 2,
+      boxShadow: 2,
+      background: "rgba(234,179,8,0.15)",
+      backdropFilter: "blur(6px)",
+      transition: "transform 0.3s ease, box-shadow 0.3s ease",
+      "&:hover": {
+        transform: "scale(1.02)",
+        boxShadow: 5,
+      },
+    }}
+  >
+    <div className="flex items-center gap-3">
+      <div className="p-2 rounded-full bg-yellow-200">
+        <AccountCircleIcon fontSize="medium" sx={{ color: "#f59e0b" }} />
+      </div>
+      <div>
+        <Typography variant="subtitle2" fontWeight={700} color="#b45309">
+          Assigned Students
+        </Typography>
+        <Typography variant="h5" fontWeight={700} color="#b45309">
+          {data.faculty.studentsMentored}
+        </Typography>
+      </div>
+    </div>
+  </Card>
+
+  {/* Pending Tasks */}
+  <Card
+    sx={{
+      p: 3,
+      cursor: "pointer",
+      borderRadius: 2,
+      boxShadow: 2,
+      background: "rgba(239,68,68,0.15)",
+      backdropFilter: "blur(6px)",
+      transition: "transform 0.3s ease, box-shadow 0.3s ease",
+      "&:hover": {
+        transform: "scale(1.02)",
+        boxShadow: 5,
+      },
+    }}
+  >
+    <div className="flex items-center gap-3">
+      <div className="p-2 rounded-full bg-red-200">
+        <CampaignIcon fontSize="medium" sx={{ color: "#ef4444" }} />
+      </div>
+      <div>
+        <Typography variant="subtitle2" fontWeight={700} color="#b91c1c">
+          Pending Tasks
+        </Typography>
+        <Typography variant="h5" fontWeight={700} color="#b91c1c">
+          {data.faculty.pendingTasks}
+        </Typography>
+      </div>
+    </div>
+  </Card>
+</div>
+
+
+      {/* Upcoming Events */}
       <div className="mt-6">
-        <Typography variant="h6" fontWeight={600}>Academic Progress</Typography>
+        <Typography variant="h6" fontWeight={600}>
+          Upcoming Exams / Tasks
+        </Typography>
         <Divider className="my-2" />
-        <div className="space-y-4 text-sm text-gray-800">
-          <div>
-            <p>Web Development</p>
-            <LinearProgress variant="determinate" value={80} />
-          </div>
-          <div>
-            <p>DSA (Data Structures & Algorithms)</p>
-            <LinearProgress variant="determinate" value={65} />
-          </div>
-          <div>
-            <p>DBMS</p>
-            <LinearProgress variant="determinate" value={72} />
-          </div>
+        <div className="space-y-3">
+          {data.faculty.upcomingEvents.map((event, idx) => (
+            <Card key={idx} className="p-4 shadow-md">
+              <Typography className="flex items-center gap-2">
+                <EventIcon color="primary" /> {event.title}
+              </Typography>
+              <Typography variant="body2" className="text-gray-600">
+                Date: {new Date(event.date).toLocaleDateString()} | Time:{" "}
+                {event.time}
+              </Typography>
+            </Card>
+          ))}
         </div>
       </div>
 
-      {/* Pie Chart Example */}
+      {/* Personal Details Accordion */}
       <div className="mt-6">
-        <Typography variant="h6" fontWeight={600}>Subject Focus</Typography>
+        <Typography variant="h6" fontWeight={600}>
+          Personal Details
+        </Typography>
         <Divider className="my-2" />
-        <PieChart
-          series={[
-            {
-              data: [
-                { id: 0, value: 40, label: 'Coding' },
-                { id: 1, value: 30, label: 'Theory' },
-                { id: 2, value: 30, label: 'Projects' },
-              ],
-            },
-          ]}
-          width={400}
-          height={200}
-        />
+        <Accordion>
+          <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+            <Typography>Basic Info</Typography>
+          </AccordionSummary>
+          <AccordionDetails>
+            <p>
+              <strong>Father:</strong> {personalDetails.fatherName}
+            </p>
+            <p>
+              <strong>Mother:</strong> {personalDetails.motherName}
+            </p>
+            <p>
+              <strong>DOB:</strong>{" "}
+              {new Date(personalDetails.dob).toLocaleDateString()}
+            </p>
+            <p>
+              <strong>Department:</strong> {personalDetails.department}
+            </p>
+          </AccordionDetails>
+        </Accordion>
+        <Accordion>
+          <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+            <Typography>Contact Info</Typography>
+          </AccordionSummary>
+          <AccordionDetails>
+            <p>
+              <strong>Email:</strong> {personalDetails.email}
+            </p>
+            <p>
+              <strong>Phone:</strong> {personalDetails.phone}
+            </p>
+            <p>
+              <strong>Address:</strong> {personalDetails.address}
+            </p>
+          </AccordionDetails>
+        </Accordion>
       </div>
 
-      {/* Personal Details */}
-      <div className="mt-6">
-        <Typography variant="h6" fontWeight={600}>Personal Details</Typography>
-        <Divider className="my-2" />
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-gray-700">
-            <p className="flex items-center gap-2"><AccountCircleIcon fontSize="small" /> <strong>Father:</strong> {personalDetails.fatherName}</p>
-            <p className="flex items-center gap-2"><AccountCircleIcon fontSize="small" /> <strong>Mother:</strong> {personalDetails.motherName}</p>
-            <p className="flex items-center gap-2"><CalendarMonthIcon fontSize="small" /> <strong>DOB:</strong> {new Date(personalDetails.dob).toLocaleDateString()}</p>
-            <p className="flex items-center gap-2"><BloodtypeIcon fontSize="small" /> <strong>Blood Group:</strong> {personalDetails.bloodGroup}</p>
-            <p className="flex items-center gap-2"><FavoriteIcon fontSize="small" /> <strong>Hobbies:</strong> {personalDetails.hobbies.join(", ")}</p>
-            <p className="flex items-center gap-2"><HomeIcon fontSize="small" /> <strong>Address:</strong> {Object.values(personalDetails.address).join(", ")}</p>
-        </div>
-
-      </div>
-
-      {/* Academic History Table */}
-      <div className="mt-6">
-        <Typography variant="h6" fontWeight={600}>Academic History</Typography>
-        <Divider className="my-2" />
-        <div className="overflow-x-auto">
-          <table className="min-w-full text-sm border border-gray-300">
-            <thead className="bg-gray-100 text-left">
-              <tr>
-                <th className="px-4 py-2 border">Level</th>
-                <th className="px-4 py-2 border">Institution</th>
-                <th className="px-4 py-2 border">Board</th>
-                <th className="px-4 py-2 border">Year</th>
-                <th className="px-4 py-2 border">Marks</th>
-                <th className="px-4 py-2 border">Subjects</th>
-              </tr>
-            </thead>
-            <tbody>
-              {personalDetails.academicHistory.map((record, index) => (
-                <tr key={index} className="border-t">
-                  <td className="px-4 py-2 border">{record.level}</td>
-                  <td className="px-4 py-2 border">{record.institution}</td>
-                  <td className="px-4 py-2 border">{record.boardOrUniversity}</td>
-                  <td className="px-4 py-2 border">{record.yearOfPassing}</td>
-                  <td className="px-4 py-2 border">{record.marksObtained}%</td>
-                  <td className="px-4 py-2 border">{record.subjects.join(", ")}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
+      <EventSocial />
     </Box>
   );
 };
 
-export default StudentDashboard;
+export default FacultyDashBoard;

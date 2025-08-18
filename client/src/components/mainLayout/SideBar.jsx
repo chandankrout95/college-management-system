@@ -111,8 +111,8 @@ const SideBar = () => {
           <Box sx={{ display: 'flex', alignItems: 'center', width: '100%', py: '14px' }}>
             <Avatar
               alt="College Logo"
-              src="https://i.pravatar.cc/40?img=12"
-              sx={{ width: 40, height: 40, mr: 2 }}
+              src="university.png"
+              sx={{ width: 80, height: 80, mr: 2 }}
             />
             <Typography variant="h6" sx={{ fontWeight: 'bold', fontSize: '1rem' }}>
               College Management
